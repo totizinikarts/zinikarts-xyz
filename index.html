@@ -97,7 +97,7 @@ nav a{text-decoration:none}
 <section class="band vids" id="videos">
  <div class="wrap">
   <h2>Mirá los avances</h2>
-  <p style="max-width:60ch">Tráiler, créditos y detrás de cámaras, directo del canal de Zinikarts en YouTube.</p>
+  <p style="max-width:60ch">Créditos, detrás de cámaras, entrevistas y escenas, directo del canal de Zinikarts en YouTube.</p>
   <div class="vg" id="vg"></div>
  </div>
 </section>
@@ -219,11 +219,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  // Paste the Gumroad product links here when they exist. Empty = buttons scroll to "Ver ahora".
  const LINKS = { film: '', store: '' };
  const videos = [
-  ['pAznzB3uLVg', 'Tráiler', 0],
+  ['pAznzB3uLVg', 'Detrás de cámaras', 0],
   ['jUd6RO9UC7U', 'Créditos de apertura', 0],
-  ['EUgFBCdshoU', 'Detrás de cámaras', 107],
-  ['yfGkQ40svHQ', 'Detrás de cámaras', 0],
-  ['R1NKmcN1E4w', 'Detrás de cámaras', 0]
+  ['EUgFBCdshoU', 'Elenco y equipo', 107],
+  ['yfGkQ40svHQ', 'Entrevista: ¡ya en cines!', 0],
+  ['R1NKmcN1E4w', 'Una escena de la película', 0]
  ];
  const vg = document.getElementById('vg');
  vg.innerHTML = videos.map(([id, t, st]) => `<figure><button class="vb" data-id="${id}" data-st="${st}" aria-label="Reproducir: ${t}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span>▶ ${t}</span></button><figcaption><b>${t}</b><a href="https://www.youtube.com/watch?v=${id}${st ? '&t=' + st + 's' : ''}">Ver en YouTube</a></figcaption></figure>`).join('');
