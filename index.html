@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Limpia · Zinikarts</title>
-<meta name="claude:search" content="Página de una productora hondureña para el estreno en línea de la comedia La Limpia, la chancha y la Santa María. Muestra la historia, una cuenta regresiva al estreno, fotos reales del rodaje con banderines de colores, tráiler y videos detrás de cámaras, los precios de alquiler y compra, videos gratis detrás de cámaras y los servicios de la productora. Funciona como taquilla digital o landing page de estreno.">
+<meta name="claude:search" content="Página de una productora hondureña para el estreno en línea de la comedia La Limpia, la chancha y la Santa María. Muestra la historia, una cuenta regresiva al estreno, el póster de la película, fotos reales del rodaje con banderines de colores, tráiler y videos detrás de cámaras, los precios de alquiler y compra, videos gratis detrás de cámaras y los servicios de la productora. Funciona como taquilla digital o landing page de estreno.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -38,9 +38,15 @@ nav a{text-decoration:none}
 .camp{font-weight:800;font-size:clamp(18px,1.8vw,22px);background:var(--ink);color:var(--sun);padding:12px 16px;border-radius:12px;max-width:34ch;transform:rotate(-1deg)}
 .lps{margin:0;font-weight:800;opacity:.8}
 .cd{font-weight:800;font-size:19px;color:var(--pink);margin:6px 0 0}
-.hp{margin:0;transform:rotate(1.5deg)}.hp img{width:100%;height:auto;display:block;border:6px solid #fff;border-radius:6px;box-shadow:0 18px 0 rgba(0,0,0,.18)}.hp figcaption{font-size:14px;margin-top:10px;transform:rotate(-1.5deg)}
+.col{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:center}
+.col figure{margin:0}
+.pst{grid-row:span 3}
+.pst img{width:100%;height:auto;display:block;border:5px solid #fff;border-radius:6px;box-shadow:0 16px 0 rgba(0,0,0,.2);transform:rotate(-1.5deg)}
+.bt img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:4px solid #fff;border-radius:6px;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.bt figcaption{font-size:13px;font-weight:600;margin-top:4px}
+.b1{transform:rotate(2deg)}.b2{transform:rotate(-2deg)}.b3{transform:rotate(1.5deg)}
 .flags{display:block;width:100%;height:46px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.hp{order:-1}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.col{order:-1}}
 </style>
 <nav class="wrap"><span>Zinikarts</span><div><a href="#historia">Historia</a><a href="#videos">Videos</a><a href="#asi">Así se hizo</a><a href="#ver">Estreno</a><a href="#gratis">Gratis</a><a href="#zinikarts">Zinikarts</a></div></nav>
 <svg class="flags" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" id="flags"></svg>
@@ -53,7 +59,12 @@ nav a{text-decoration:none}
    <p id="cd" class="cd"></p>
    <div class="cta"><a class="btn p buy" data-k="film" href="#ver">Alquilar · $4.99</a><a class="btn buy" data-k="film" href="#ver">Comprar · $8.99</a></div>
   </div>
-  <figure class="hp"><img src="img/set-gallera.jpg" alt="El equipo de Zinikarts filmando a los actores en el set de la gallera, bajo banderines de colores" width="1800" height="1200"><figcaption>Rodando en la gallera, 2016</figcaption></figure>
+  <div class="col">
+   <figure class="pst"><img src="img/poster.jpg" alt="Póster de La Limpia, la chancha y la Santa María con el elenco" width="1000" height="1500"></figure>
+   <figure class="bt b1"><img src="img/set-gallera.jpg" alt="El equipo filmando en la gallera" loading="lazy"><figcaption>En la gallera</figcaption></figure>
+   <figure class="bt b2"><img src="img/tribuna.jpg" alt="Actores entre tomas en la tribuna" loading="lazy"><figcaption>Entre tomas</figcaption></figure>
+   <figure class="bt b3"><img src="img/maquillaje.jpg" alt="Maquillaje antes de rodar" loading="lazy"><figcaption>Maquillaje</figcaption></figure>
+  </div>
  </div>
 </header>
 
@@ -71,11 +82,12 @@ nav a{text-decoration:none}
   <div>
    <h2>Cuando no tenés ni un lempira, cualquier billete es esperanza</h2>
    <p>En Honduras, quedar "limpio" es quedarse sin nada. Eso les pasa a dos amigos que, entre deudas, malas decisiones y una suerte que no perdona, terminan apostándolo todo a un billete de lotería. Lo que sigue es una aventura tan absurda como hondureña: con humor de barrio, personajes que todos conocemos y el corazón de Tegucigalpa en cada esquina.</p>
-   <p>Dirigida por Leonardo "Toti" González, <em>La Limpia, la chancha y la Santa María</em> salió de Honduras y viajó a pantallas internacionales. Ahora llega en línea para los catrachos de aquí y de afuera.</p>
+   <p>Dirigida por Toti González y Rogelio Ortega, <em>La Limpia, la chancha y la Santa María</em> salió de Honduras y viajó a pantallas internacionales. Ahora llega en línea para los catrachos de aquí y de afuera.</p>
   </div>
   <div class="facts">
    <div><b>Comedia</b>Largometraje hondureño</div>
-   <div><b>Dirección</b>Leonardo "Toti" González</div>
+   <div><b>Dirección</b>Toti González y Rogelio Ortega</div>
+   <div><b>Elenco</b>Marco Orellana, Cynthia Aspra, Leonardo González, Juan Carlos Pineda y DJ Binbo</div>
    <div><b>Producción</b>Zinikarts</div>
    <div><b>Idioma</b>Español hondureño, bien catracho</div>
    <div><b>Para</b>Toda la familia catracha, en Honduras y en el exterior</div>
@@ -235,6 +247,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   const d = document.createElement('div'); d.className = 'vb'; d.appendChild(f); b.replaceWith(d);
  });
  const fotos = [
+  ['set-gallera','El equipo filmando en el set de la gallera'],
   ['tribuna','Entre tomas, en la tribuna'],
   ['maquillaje','Maquillaje y vestuario, minutos antes de rodar'],
   ['retrato','Una pausa entre escenas','t'],
