@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Limpia · Zinikarts</title>
+<meta name="claude:search" content="Página de una productora hondureña para el estreno en línea de la comedia La Limpia, la chancha y la Santa María. Muestra la historia, una cuenta regresiva al estreno, fotos reales del rodaje con banderines de colores, los precios de alquiler y compra, videos gratis detrás de cámaras y los servicios de la productora. Funciona como taquilla digital o landing page de estreno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sun:light-dark(#ffd21f,#1a1407);--ink:light-dark(#141414,#fff4cf);--pink:#e8186d;--blue:#0a3d8f;--card:light-dark(#fff,#2a2010);--soft:light-dark(#fff3b0,#241b09)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(32px,5vw,48px)}
+a{color:inherit}
+.band{padding-block:clamp(28px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:3px solid var(--ink);font-size:17px}
+.btn.p{background:var(--pink);color:#fff;border-color:var(--pink)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(5vw,16px);font-weight:800}
+nav span{font-family:Anton,Impact,sans-serif;font-size:22px;font-weight:400}
+nav div{display:flex;gap:18px;flex-wrap:wrap}
+nav a{text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,7.5vw,92px);text-transform:none}
+.hero h1 small{display:block;font-size:.42em;color:var(--pink)}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:34ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.cd{font-weight:800;font-size:19px;color:var(--pink);margin:6px 0 0}
+.hp{margin:0;transform:rotate(1.5deg)}.hp img{width:100%;height:auto;display:block;border:6px solid #fff;border-radius:6px;box-shadow:0 18px 0 rgba(0,0,0,.18)}.hp figcaption{font-size:14px;margin-top:10px;transform:rotate(-1.5deg)}
+.flags{display:block;width:100%;height:46px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hp{order:-1}}
+</style>
+<nav class="wrap"><span>Zinikarts</span><div><a href="#historia">Historia</a><a href="#asi">Así se hizo</a><a href="#ver">Estreno</a><a href="#gratis">Gratis</a><a href="#zinikarts">Zinikarts</a></div></nav>
+<svg class="flags" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" id="flags"></svg>
+<header class="band" style="padding-top:8px">
+ <div class="wrap hero">
+  <div>
+   <h1>La Limpia, la chancha y la Santa María<small>Estreno en línea · 1 de enero de 2027</small></h1>
+   <p>Dos amigos, una racha de mala suerte y un billete de lotería que lo puede cambiar todo. La comedia hondureña que viajó por el mundo, para verla desde tu casa en cualquier país.</p>
+   <p id="cd" class="cd"></p>
+   <div class="cta"><a class="btn p buy" data-k="film" href="#ver">Alquilar · $2.99</a><a class="btn buy" data-k="film" href="#ver">Comprar · $5.99</a></div>
+  </div>
+  <figure class="hp"><img src="img/elenco.jpg" alt="El elenco de La Limpia reunido bajo banderines de colores en el set" width="1800" height="1200"><figcaption>El elenco, en una noche de rodaje en 2016</figcaption></figure>
+ </div>
+</header>
+
+<style>
+.story{background:var(--ink);color:var(--sun)}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.story p{max-width:62ch}
+.facts{display:grid;gap:14px;align-content:start}
+.facts div{border-top:2px solid currentColor;padding-top:10px}
+.facts b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px}
+@media(max-width:760px){.story .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band story" id="historia">
+ <div class="wrap">
+  <div>
+   <h2>Cuando no tenés ni un lempira, cualquier billete es esperanza</h2>
+   <p>En Honduras, quedar "limpio" es quedarse sin nada. Eso les pasa a dos amigos que, entre deudas, malas decisiones y una suerte que no perdona, terminan apostándolo todo a un billete de lotería. Lo que sigue es una aventura tan absurda como hondureña: con humor de barrio, personajes que todos conocemos y el corazón de Tegucigalpa en cada esquina.</p>
+   <p>Dirigida por Leonardo "Toti" González, <em>La Limpia, la chancha y la Santa María</em> salió de Honduras y viajó a pantallas internacionales. Ahora llega en línea para los catrachos de aquí y de afuera.</p>
+  </div>
+  <div class="facts">
+   <div><b>Comedia</b>Largometraje hondureño</div>
+   <div><b>Dirección</b>Leonardo "Toti" González</div>
+   <div><b>Producción</b>Zinikarts</div>
+   <div><b>Idioma</b>Español hondureño, bien catracho</div>
+   <div><b>Para</b>Toda la familia catracha, en Honduras y en el exterior</div>
+  </div>
+ </div>
+</section>
+
+
+<style>
+.gal h2{max-width:20ch}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.strip figure{flex:0 0 min(78vw,520px);margin:0;scroll-snap-align:start}
+.strip figure.t{flex-basis:min(52vw,300px)}
+.strip img{width:100%;height:340px;object-fit:cover;display:block;border-radius:10px;border:3px solid var(--ink)}
+.strip figcaption{font-size:15px;margin-top:8px}
+.nav2{display:flex;gap:10px;margin-top:12px}
+.nav2 button{min-width:48px;min-height:48px;border-radius:999px;border:3px solid var(--ink);background:transparent;color:var(--ink);font:800 20px Archivo,sans-serif;cursor:pointer}
+@media(max-width:600px){.strip img{height:260px}}
+</style>
+<section class="band gal" id="asi">
+ <div class="wrap">
+  <h2>Así se hizo</h2>
+  <p style="max-width:60ch">Fotos reales del rodaje en Honduras, abril y mayo de 2016. Los videos completos detrás de cámaras están gratis en la tienda.</p>
+  <div class="strip" id="strip" tabindex="0" aria-label="Fotos del rodaje"></div>
+  <div class="nav2"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
+ </div>
+</section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px;max-width:900px}
+.plan{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.plan.hot{background:var(--pink);color:#fff;border-color:var(--pink)}
+.plan.hot .btn{background:#fff;color:var(--pink);border-color:#fff}
+.plan h3{margin:0;font-size:20px}
+.plan .pr{font-family:Anton,Impact,sans-serif;font-size:52px;line-height:1}
+.plan ul{margin:0;padding-left:1.1em;flex:1}
+.plan .btn{margin-top:8px}
+.note{font-size:14px;margin-top:16px;max-width:70ch}
+@media(max-width:860px){.plans{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ver">
+ <div class="wrap">
+  <h2>Desde el 1 de enero, en tu pantalla</h2>
+  <p style="max-width:60ch">El pago y la película van por Gumroad, una plataforma segura que acepta tarjeta y PayPal en dólares. Pagás, te llega un correo y le das play en el teléfono, la computadora o el televisor.</p>
+  <div class="plans">
+   <div class="plan hot"><h3>Alquiler</h3><div class="pr">$2.99</div><ul><li>30 días para empezar a verla</li><li>Después de darle play, 72 horas para verla las veces que quieras</li><li>En el teléfono, la tableta o la computadora</li></ul><a class="btn buy" data-k="film" href="#ver">Alquilar ahora</a></div>
+   <div class="plan"><h3>Comprala para siempre</h3><div class="pr">$5.99</div><ul><li>Queda en tu biblioteca de Gumroad</li><li>Mirala cuantas veces quieras, sin fecha límite</li><li>Ideal para verla en familia</li></ul><a class="btn buy" data-k="film" href="#ver">Comprar</a></div>
+  </div>
+  <p class="note" id="soon">El alquiler y la compra abren el 1 de enero de 2027. Mientras tanto, mirá los videos gratis de abajo y te avisamos por correo el día del estreno.</p>
+ </div>
+</section>
+
+<style>
+.faq{background:var(--soft)}
+.faq details{border-bottom:2px solid var(--ink);padding:14px 0;max-width:820px}
+.faq summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.faq p{margin:.4em 0 0}
+</style>
+<style>
+.free{background:var(--blue);color:#fff}
+.free .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.free ul{margin:0;padding-left:1.1em;font-size:18px}
+.free .btn{border-color:#fff;margin-top:14px}
+@media(max-width:760px){.free .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band free" id="gratis">
+ <div class="wrap">
+  <div>
+   <h2>Detrás de cámaras, gratis</h2>
+   <p>Ya disponibles, antes del estreno. En la tienda de La Limpia hay videos gratis: ponés tu correo, te llegan, y el 1 de enero te avisamos que la película ya está.</p>
+   <a class="btn buy" data-k="store" href="#gratis">Ver lo gratis</a>
+  </div>
+  <ul><li>El tráiler</li><li>Cómo se filmó en Tegucigalpa</li><li>Los actores y sus personajes</li><li>Escenas que no entraron</li></ul>
+ </div>
+</section>
+
+<section class="band faq" id="preguntas">
+ <div class="wrap">
+  <h2>Preguntas</h2>
+  <details><summary>¿Puedo pagar desde Honduras?</summary><p>Sí. Gumroad acepta tarjetas de débito y crédito internacionales y PayPal. El cobro es en dólares y tu banco hace la conversión.</p></details>
+  <details><summary>¿En qué la puedo ver?</summary><p>En el navegador del teléfono, la tableta o la computadora, y en la app de Gumroad. Para verla en el televisor, transmitila desde el teléfono o conectá la computadora.</p></details>
+  <details><summary>¿Qué pasa si se me corta el internet?</summary><p>Volvé a entrar con el enlace del correo y seguí donde te quedaste. El alquiler te da 72 horas desde que le das play, y si la compraste, no se vence nunca.</p></details>
+  <details><summary>¿Puedo compartir el enlace?</summary><p>La película es independiente y hecha en Honduras. Cada alquiler ayuda a que la próxima exista. Si te gustó, mejor regalale un alquiler a alguien.</p></details>
+ </div>
+</section>
+
+<style>
+.zk .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px)}
+.zk ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.zk li{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:16px 18px}
+.zk li b{display:block;font-size:19px}
+@media(max-width:760px){.zk .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band zk" id="zinikarts">
+ <div class="wrap">
+  <div>
+   <h2>Zinikarts, la productora detrás de La Limpia</h2>
+   <p>Producción audiovisual hecha en Honduras: cine, televisión, comerciales, documentales y musicales. Si tu marca o institución necesita contar algo, contanos.</p>
+   <p style="font-weight:800">zinikarts@gmail.com</p>
+  </div>
+  <ul>
+   <li><b>Producción</b>Comerciales, video institucional y documentales, de la idea a la entrega.</li>
+   <li><b>Postproducción y sonido</b>Edición, color, mezcla y diseño sonoro para TV, redes y cine.</li>
+   <li><b>Contenido y estrategia</b>Series y piezas para redes, y planes de comunicación.</li>
+  </ul>
+ </div>
+</section>
+
+<style>
+footer{background:var(--blue);color:#fff}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<footer class="band">
+ <div class="wrap">
+  <div><b>Zinikarts</b> presenta · Una película de Toti González · zinikarts.xyz</div>
+  <div>Contacto y prensa: zinikarts@gmail.com</div>
+ </div>
+</footer>
+
+<script>
+{
+ // Paste the Gumroad product links here when they exist. Empty = buttons scroll to "Ver ahora".
+ const LINKS = { film: '', store: '' };
+ const fotos = [
+  ['set-gallera','El equipo filmando en el set de la gallera'],
+  ['tribuna','Entre tomas, en la tribuna'],
+  ['maquillaje','Maquillaje y vestuario, minutos antes de rodar'],
+  ['retrato','Una pausa entre escenas','t'],
+  ['continuidad','Continuidad: cada toma, anotada a lápiz'],
+  ['rodaje-gallo','Preparando la escena con el gallo']
+ ];
+ const st = document.getElementById('strip');
+ st.innerHTML = fotos.map(([f, c, k]) => `<figure class="${k || ''}"><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+ const go = d => st.scrollBy({ left: d * st.clientWidth * 0.8, behavior: 'smooth' });
+ document.getElementById('prev').onclick = () => go(-1);
+ document.getElementById('next').onclick = () => go(1);
+ st.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+ const cols = ['#e8186d', '#0a3d8f', '#ffffff', '#ffd21f', '#1e9e4a'];
+ let fl = '<path d="M0 4 Q600 14 1200 4" stroke="#141414" stroke-width="2" fill="none"/>';
+ for (let i = 0; i < 30; i++) { const x = i * 40 + 2, y = 4 + 10 * (1 - ((x - 600) / 600) ** 2); fl += `<path d="M${x} ${y}h36l-18 ${34 - (i % 3) * 3}z" fill="${cols[i % 5]}" stroke="#141414" stroke-width="1"/>`; }
+ document.getElementById('flags').innerHTML = fl;
+
+ const now = new Date(), rel = new Date(2027, 0, 1), open = now >= rel;
+ const days = Math.ceil((rel - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+ document.getElementById('cd').textContent = open ? 'Ya disponible: alquilala o comprala hoy.' : (days === 1 ? 'Falta 1 día para el estreno.' : 'Faltan ' + days + ' días para el estreno.');
+ // Before Jan 1 the rent/buy buttons send people to the free videos (email sign-up); from Jan 1 they open the film.
+ if (!open) for (const a of document.querySelectorAll('a.buy[data-k=film]')) a.dataset.k = 'store'; // film: Gumroad product link (rent + buy). store: your Gumroad page with the free videos.
+ let any = false;
+ for (const a of document.querySelectorAll('a.buy')) {
+  const u = LINKS[a.dataset.k];
+  if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; any = true; }
+ }
+ if (LINKS.film && open) document.getElementById('soon').textContent = 'Pago seguro por Gumroad. ¿Problemas? Escribí a zinikarts@gmail.com';
+}
+</script>
+</body>
+</html>
