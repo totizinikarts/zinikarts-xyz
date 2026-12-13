@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Limpia · Zinikarts</title>
-<meta name="claude:search" content="Página de una productora hondureña para el estreno en línea de la comedia La Limpia, la chancha y la Santa María. Muestra la historia, una cuenta regresiva al estreno, el póster de la película, fotos reales del rodaje con banderines de colores, tráiler y videos detrás de cámaras, los precios de alquiler y compra, videos gratis detrás de cámaras y los servicios de la productora. Funciona como taquilla digital o landing page de estreno.">
+<meta name="claude:search" content="Página de una productora hondureña para el estreno en línea de la comedia La Limpia, la chancha y la Santa María. Muestra la historia, el logo de la película con su rama, chanchita y piernas con tacones, una cuenta regresiva al estreno, el póster de la película, fotos reales del rodaje con banderines de colores, tráiler y videos detrás de cámaras, los precios de alquiler y compra, videos gratis detrás de cámaras y los servicios de la productora. Funciona como taquilla digital o landing page de estreno.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--sun:light-dark(#ffd21f,#1a1407);--ink:light-dark(#141414,#fff4cf);--pink:#e8186d;--blue:#0a3d8f;--card:light-dark(#fff,#2a2010);--soft:light-dark(#fff3b0,#241b09)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--sun:#f7ab3c;--ink:#141414;--pink:#c11f2f;--blue:#ef5a29;--card:#fff;--soft:#fde2b0}
+.dec{position:absolute;pointer-events:none;height:auto;z-index:0}
+.band{position:relative}.band>.wrap{position:relative;z-index:1}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
@@ -31,7 +32,10 @@ nav span{font-family:Anton,Impact,sans-serif;font-size:22px;font-weight:400}
 nav div{display:flex;gap:18px;flex-wrap:wrap}
 nav a{text-decoration:none}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hdr{background:linear-gradient(100deg,#f7ab3c 0 52%,#c11f2f 52% 53.2%,#ef5a29 53.2%)}
 .hero h1{font-size:clamp(44px,7.5vw,92px);text-transform:none}
+.lg{display:block;width:min(100%,520px);height:auto;margin:0 0 6px -2%}
+.hero h1 small{color:#141414!important;background:#fff;display:inline-block;padding:6px 12px;transform:rotate(-2deg);font-size:clamp(18px,2vw,24px)!important}
 .hero h1 small{display:block;font-size:.42em;color:var(--pink)}
 .hero p{font-size:clamp(17px,1.6vw,20px);max-width:34ch}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
@@ -48,12 +52,12 @@ nav a{text-decoration:none}
 .flags{display:block;width:100%;height:46px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.col{order:-1}}
 </style>
-<nav class="wrap"><span>Zinikarts</span><div><a href="#historia">Historia</a><a href="#videos">Videos</a><a href="#asi">Así se hizo</a><a href="#ver">Estreno</a><a href="#gratis">Gratis</a><a href="#zinikarts">Zinikarts</a></div></nav>
+<nav class="wrap"><span><img src="img/logo-zinikarts.png" alt="Zinikarts" width="490" height="500" style="height:46px;width:auto;display:block"></span><div><a href="#historia">Historia</a><a href="#videos">Videos</a><a href="#asi">Así se hizo</a><a href="#ver">Estreno</a><a href="#gratis">Gratis</a><a href="#zinikarts">Zinikarts</a></div></nav>
 <svg class="flags" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" id="flags"></svg>
-<header class="band" style="padding-top:8px">
+<header class="band hdr" style="padding-top:8px">
  <div class="wrap hero">
   <div>
-   <h1>La Limpia, la chancha y la Santa María<small>Estreno en línea · 1 de enero de 2027</small></h1>
+   <h1><img class="lg" src="img/logo-peli.png" alt="La Limpia, la chancha y la Santa María" width="1100" height="1023"><small>Estreno en línea · 1 de enero de 2027</small></h1>
    <p>Dos amigos, una racha de mala suerte y un billete de lotería que lo puede cambiar todo. La comedia hondureña que viajó por el mundo, para verla desde tu casa en cualquier país.</p>
    <p class="camp">200 lempiras solo te compran un six de Imperiales... no es nada.<br>Con menos de eso, <b>te alquilás La Limpia.</b></p>
    <p id="cd" class="cd"></p>
@@ -78,6 +82,7 @@ nav a{text-decoration:none}
 @media(max-width:760px){.story .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band story" id="historia">
+<img class="dec" src="img/hojas.png" alt="" style="width:min(34vw,300px);right:2vw;top:-40px;opacity:.95">
  <div class="wrap">
   <div>
    <h2>Cuando no tenés ni un lempira, cualquier billete es esperanza</h2>
@@ -126,6 +131,7 @@ nav a{text-decoration:none}
 @media(max-width:600px){.strip img{height:260px}}
 </style>
 <section class="band gal" id="asi">
+<img class="dec" src="img/piernas.png" alt="" style="width:min(36vw,300px);right:3vw;top:20px">
  <div class="wrap">
   <h2>Así se hizo</h2>
   <p style="max-width:60ch">Fotos reales del rodaje en Honduras, abril y mayo de 2016. Los videos completos detrás de cámaras están gratis en la tienda.</p>
@@ -147,6 +153,7 @@ nav a{text-decoration:none}
 @media(max-width:860px){.plans{grid-template-columns:1fr}}
 </style>
 <section class="band" id="ver">
+<img class="dec" src="img/chanchita.png" alt="" style="width:min(22vw,170px);right:4vw;top:28px">
  <div class="wrap">
   <h2>Desde el 1 de enero, en tu pantalla</h2>
   <p style="font-size:20px;font-weight:800;max-width:50ch">200 lempiras solo te compran un six de Imperiales... no es nada. Con menos de eso la alquilás, y por un poquito más es tuya para siempre.</p>
@@ -173,6 +180,7 @@ nav a{text-decoration:none}
 @media(max-width:760px){.free .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band free" id="gratis">
+<img class="dec" src="img/llamita.png" alt="" style="width:70px;left:3vw;top:18px">
  <div class="wrap">
   <div>
    <h2>Detrás de cámaras, gratis</h2>
@@ -203,6 +211,7 @@ nav a{text-decoration:none}
 <section class="band zk" id="zinikarts">
  <div class="wrap">
   <div>
+   <img src="img/logo-zinikarts.png" alt="Zinikarts" width="490" height="500" style="width:120px;height:auto;display:block;margin-bottom:12px">
    <h2>Zinikarts, la productora detrás de La Limpia</h2>
    <p>Producción audiovisual hecha en Honduras: cine, televisión, comerciales, documentales y musicales. Si tu marca o institución necesita contar algo, contanos.</p>
    <p style="font-weight:800">zinikarts@gmail.com</p>
@@ -216,7 +225,7 @@ nav a{text-decoration:none}
 </section>
 
 <style>
-footer{background:var(--blue);color:#fff}
+footer{background:var(--pink);color:#fff}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 <footer class="band">
@@ -260,7 +269,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  document.getElementById('prev').onclick = () => go(-1);
  document.getElementById('next').onclick = () => go(1);
  st.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
- const cols = ['#e8186d', '#0a3d8f', '#ffffff', '#ffd21f', '#1e9e4a'];
+ const cols = ['#c11f2f', '#ef5a29', '#ffffff', '#f7ab3c', '#141414'];
  let fl = '<path d="M0 4 Q600 14 1200 4" stroke="#141414" stroke-width="2" fill="none"/>';
  for (let i = 0; i < 30; i++) { const x = i * 40 + 2, y = 4 + 10 * (1 - ((x - 600) / 600) ** 2); fl += `<path d="M${x} ${y}h36l-18 ${34 - (i % 3) * 3}z" fill="${cols[i % 5]}" stroke="#141414" stroke-width="1"/>`; }
  document.getElementById('flags').innerHTML = fl;
