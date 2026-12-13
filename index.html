@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Limpia · Zinikarts</title>
-<meta name="claude:search" content="Página de una productora hondureña para el estreno en línea de la comedia La Limpia, la chancha y la Santa María. Muestra la historia, una cuenta regresiva al estreno, fotos reales del rodaje con banderines de colores, los precios de alquiler y compra, videos gratis detrás de cámaras y los servicios de la productora. Funciona como taquilla digital o landing page de estreno.">
+<meta name="claude:search" content="Página de una productora hondureña para el estreno en línea de la comedia La Limpia, la chancha y la Santa María. Muestra la historia, una cuenta regresiva al estreno, fotos reales del rodaje con banderines de colores, tráiler y videos detrás de cámaras, los precios de alquiler y compra, videos gratis detrás de cámaras y los servicios de la productora. Funciona como taquilla digital o landing page de estreno.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -35,20 +35,23 @@ nav a{text-decoration:none}
 .hero h1 small{display:block;font-size:.42em;color:var(--pink)}
 .hero p{font-size:clamp(17px,1.6vw,20px);max-width:34ch}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.camp{font-weight:800;font-size:clamp(18px,1.8vw,22px);background:var(--ink);color:var(--sun);padding:12px 16px;border-radius:12px;max-width:34ch;transform:rotate(-1deg)}
+.lps{margin:0;font-weight:800;opacity:.8}
 .cd{font-weight:800;font-size:19px;color:var(--pink);margin:6px 0 0}
 .hp{margin:0;transform:rotate(1.5deg)}.hp img{width:100%;height:auto;display:block;border:6px solid #fff;border-radius:6px;box-shadow:0 18px 0 rgba(0,0,0,.18)}.hp figcaption{font-size:14px;margin-top:10px;transform:rotate(-1.5deg)}
 .flags{display:block;width:100%;height:46px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hp{order:-1}}
 </style>
-<nav class="wrap"><span>Zinikarts</span><div><a href="#historia">Historia</a><a href="#asi">Así se hizo</a><a href="#ver">Estreno</a><a href="#gratis">Gratis</a><a href="#zinikarts">Zinikarts</a></div></nav>
+<nav class="wrap"><span>Zinikarts</span><div><a href="#historia">Historia</a><a href="#videos">Videos</a><a href="#asi">Así se hizo</a><a href="#ver">Estreno</a><a href="#gratis">Gratis</a><a href="#zinikarts">Zinikarts</a></div></nav>
 <svg class="flags" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" id="flags"></svg>
 <header class="band" style="padding-top:8px">
  <div class="wrap hero">
   <div>
    <h1>La Limpia, la chancha y la Santa María<small>Estreno en línea · 1 de enero de 2027</small></h1>
    <p>Dos amigos, una racha de mala suerte y un billete de lotería que lo puede cambiar todo. La comedia hondureña que viajó por el mundo, para verla desde tu casa en cualquier país.</p>
+   <p class="camp">200 lempiras solo te compran un six de Imperiales... no es nada.<br>Con menos de eso, <b>La Limpia es tuya para siempre.</b></p>
    <p id="cd" class="cd"></p>
-   <div class="cta"><a class="btn p buy" data-k="film" href="#ver">Alquilar · $2.99</a><a class="btn buy" data-k="film" href="#ver">Comprar · $5.99</a></div>
+   <div class="cta"><a class="btn p buy" data-k="film" href="#ver">Alquilar · $4.99</a><a class="btn buy" data-k="film" href="#ver">Comprar · $6.99</a></div>
   </div>
   <figure class="hp"><img src="img/elenco.jpg" alt="El elenco de La Limpia reunido bajo banderines de colores en el set" width="1800" height="1200"><figcaption>El elenco, en una noche de rodaje en 2016</figcaption></figure>
  </div>
@@ -80,6 +83,24 @@ nav a{text-decoration:none}
  </div>
 </section>
 
+<style>
+.vids{background:var(--ink);color:var(--sun)}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:18px}
+.vg figure{margin:0}
+.vb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:3px solid var(--sun);border-radius:12px;overflow:hidden;background:#000;cursor:pointer;padding:0}
+.vb img{width:100%;height:100%;object-fit:cover;display:block}
+.vb span{position:absolute;inset:auto auto 12px 12px;background:var(--pink);color:#fff;font:800 16px Archivo,sans-serif;padding:8px 14px;border-radius:999px}
+.vb iframe{width:100%;height:100%;border:0;display:block}
+.vg figcaption{margin-top:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vg figcaption a{font-size:15px}
+</style>
+<section class="band vids" id="videos">
+ <div class="wrap">
+  <h2>Mirá los avances</h2>
+  <p style="max-width:60ch">Tráiler, créditos y detrás de cámaras, directo del canal de Zinikarts en YouTube.</p>
+  <div class="vg" id="vg"></div>
+ </div>
+</section>
 
 <style>
 .gal h2{max-width:20ch}
@@ -116,10 +137,11 @@ nav a{text-decoration:none}
 <section class="band" id="ver">
  <div class="wrap">
   <h2>Desde el 1 de enero, en tu pantalla</h2>
+  <p style="font-size:20px;font-weight:800;max-width:50ch">200 lempiras solo te compran un six de Imperiales... no es nada. Por menos, te quedás con La Limpia para siempre.</p>
   <p style="max-width:60ch">El pago y la película van por Gumroad, una plataforma segura que acepta tarjeta y PayPal en dólares. Pagás, te llega un correo y le das play en el teléfono, la computadora o el televisor.</p>
   <div class="plans">
-   <div class="plan hot"><h3>Alquiler</h3><div class="pr">$2.99</div><ul><li>30 días para empezar a verla</li><li>Después de darle play, 72 horas para verla las veces que quieras</li><li>En el teléfono, la tableta o la computadora</li></ul><a class="btn buy" data-k="film" href="#ver">Alquilar ahora</a></div>
-   <div class="plan"><h3>Comprala para siempre</h3><div class="pr">$5.99</div><ul><li>Queda en tu biblioteca de Gumroad</li><li>Mirala cuantas veces quieras, sin fecha límite</li><li>Ideal para verla en familia</li></ul><a class="btn buy" data-k="film" href="#ver">Comprar</a></div>
+   <div class="plan hot"><h3>Alquiler</h3><div class="pr">$4.99</div><p class="lps">unos L135</p><ul><li>30 días para empezar a verla</li><li>Después de darle play, 72 horas para verla las veces que quieras</li><li>En el teléfono, la tableta o la computadora</li></ul><a class="btn buy" data-k="film" href="#ver">Alquilar ahora</a></div>
+   <div class="plan"><h3>Comprala para siempre</h3><div class="pr">$6.99</div><p class="lps">menos de L200</p><ul><li>Queda en tu biblioteca de Gumroad</li><li>Mirala cuantas veces quieras, sin fecha límite</li><li>Ideal para verla en familia</li></ul><a class="btn buy" data-k="film" href="#ver">Comprar</a></div>
   </div>
   <p class="note" id="soon">El alquiler y la compra abren el 1 de enero de 2027. Mientras tanto, mirá los videos gratis de abajo y te avisamos por correo el día del estreno.</p>
  </div>
@@ -196,6 +218,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 {
  // Paste the Gumroad product links here when they exist. Empty = buttons scroll to "Ver ahora".
  const LINKS = { film: '', store: '' };
+ const videos = [
+  ['pAznzB3uLVg', 'Tráiler', 0],
+  ['jUd6RO9UC7U', 'Créditos de apertura', 0],
+  ['EUgFBCdshoU', 'Detrás de cámaras', 107],
+  ['yfGkQ40svHQ', 'Detrás de cámaras', 0],
+  ['R1NKmcN1E4w', 'Detrás de cámaras', 0]
+ ];
+ const vg = document.getElementById('vg');
+ vg.innerHTML = videos.map(([id, t, st]) => `<figure><button class="vb" data-id="${id}" data-st="${st}" aria-label="Reproducir: ${t}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span>▶ ${t}</span></button><figcaption><b>${t}</b><a href="https://www.youtube.com/watch?v=${id}${st ? '&t=' + st + 's' : ''}">Ver en YouTube</a></figcaption></figure>`).join('');
+ vg.addEventListener('click', e => {
+  const b = e.target.closest('.vb'); if (!b) return;
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&start=${b.dataset.st}`;
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = b.getAttribute('aria-label');
+  const d = document.createElement('div'); d.className = 'vb'; d.appendChild(f); b.replaceWith(d);
+ });
  const fotos = [
   ['set-gallera','El equipo filmando en el set de la gallera'],
   ['tribuna','Entre tomas, en la tribuna'],
