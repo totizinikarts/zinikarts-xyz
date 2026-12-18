@@ -271,11 +271,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  // Paste the Gumroad product links here when they exist. Empty = buttons scroll to "Ver ahora".
  const LINKS = { film: 'https://zinikart.gumroad.com/l/lalimpia', store: '' };
  const videos = [
+  ['a0R_DtFx5IE', 'Tráiler oficial · estreno en línea 1 de enero', 0],
   ['pAznzB3uLVg', 'Detrás de cámaras', 0],
   ['jUd6RO9UC7U', 'Créditos de apertura', 0],
   ['EUgFBCdshoU', 'Elenco y equipo', 107],
   ['yfGkQ40svHQ', 'Entrevista: ¡ya en cines!', 0],
-  ['R1NKmcN1E4w', 'Una escena de la película', 0]
+  ['R1NKmcN1E4w', 'Recuerdo: cuando salimos en GO TV', 0]
  ];
  const vg = document.getElementById('vg');
  vg.innerHTML = videos.map(([id, t, st]) => `<figure><button class="vb" data-id="${id}" data-st="${st}" aria-label="Reproducir: ${t}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span>▶ ${t}</span></button><figcaption><b>${t}</b><a href="https://www.youtube.com/watch?v=${id}${st ? '&t=' + st + 's' : ''}">Ver en YouTube</a></figcaption></figure>`).join('');
