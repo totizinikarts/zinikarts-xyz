@@ -27,16 +27,43 @@ ol{margin:0;padding-left:1.3em}ol li{margin:.35em 0}
 .qr{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.qr img{width:170px;height:170px;border:3px solid var(--ink);border-radius:14px;background:#fff}
 details{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:12px 18px;margin:10px 0}summary{font-weight:800;cursor:pointer}
 footer{background:var(--pink);color:#fff}
+.pick{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:20px 22px}
+.q{font-weight:800;margin:.2em 0 .5em}.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.opts button{font:800 16px Archivo,system-ui,sans-serif;min-height:46px;padding:8px 16px;border-radius:999px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--ink);color:#fff}
+#res{display:none;background:#fff7e8;border:3px dashed var(--pink);border-radius:16px;padding:16px 20px;margin-top:6px}
+#res h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;margin:0 0 .3em;color:var(--pink)}
+#res .plan{margin:.6em 0 0}#res .plan b.n{display:inline-block;background:var(--pink);color:#fff;border-radius:999px;padding:0 10px;margin-right:6px;font-size:14px}
+
 </style></head><body>
 <nav class="wrap"><a href="/"><img src="/img/logo-zinikarts.png" alt="Zinikarts" width="490" height="500" style="height:46px;width:auto;display:block"></a><div style="display:flex;gap:18px;flex-wrap:wrap"><a href="/">Inicio</a><a href="#tele">En la tele</a><a href="#ayuda">Ayuda</a></div></nav>
 
 <header class="band hdr"><div class="wrap">
 <img class="lg" src="/img/logo-peli.png" alt="La Limpia, la chancha y la Santa María" width="1100" height="1023">
 <h1>📺 Mírala ya</h1>
-<p class="lead">Rentaste o compraste la película: no tenés que instalar nada. Dale play en segundos.</p>
+<p class="lead">¡Gracias por apoyar el cine hondureño! 🇭🇳 No tenés que instalar nada: dale play en segundos.</p>
 <a class="btn" href="https://gumroad.com/library">▶ Ver mi película</a>
-<a class="btn dk" href="#tele">Verla en la tele</a>
+<a class="btn dk" href="#asistente">Verla en la tele</a>
 </div></header>
+
+
+<section class="band" id="asistente"><div class="wrap pick">
+<h2>🍿 Ya casi la estás viendo, chero</h2>
+<p style="margin:0 0 14px;max-width:60ch">Contestanos tres preguntitas y te decimos la forma más fácil para tu tele. Más rápido que hacerte una limpia. 🌿</p>
+<p class="q">1. ¿Qué tele tenés en la sala? 📺 <small style="font-weight:400">(la marca sale abajito de la pantalla)</small></p>
+<div class="opts" data-g="tv">
+<button data-v="samsung">Samsung</button><button data-v="lg">LG</button><button data-v="google">Android TV / Google TV<br><small>(TCL, Hisense, Sony…)</small></button><button data-v="roku">Roku</button><button data-v="fire">Fire TV Stick</button><button data-v="apple">Apple TV</button><button data-v="otra">Otra / ni idea 🤷</button><button data-v="nosmart">La de tubo de mi abuela 📦</button>
+</div>
+<p class="q">2. ¿Y el celular? 📱</p>
+<div class="opts" data-g="tel">
+<button data-v="android">Android (Samsung, Xiaomi, Motorola…)</button><button data-v="iphone">iPhone</button>
+</div>
+<p class="q">3. ¿Tenés algo de esto por ahí? <small style="font-weight:400">(si no, dale suave, no pasa nada)</small></p>
+<div class="opts" data-g="extra" data-multi="1">
+<button data-v="chromecast">Chromecast</button><button data-v="compu">Compu o laptop</button><button data-v="hdmi">Cable HDMI</button>
+</div>
+<div id="res" aria-live="polite"></div>
+</div></section>
 
 <section class="band alt"><div class="wrap grid">
 <div class="card"><span class="tag">Lo más rápido</span><h2><span class="ic">📱</span>En tu teléfono o compu</h2>
@@ -84,4 +111,35 @@ footer{background:var(--pink);color:#fff}
 </div></section>
 
 <footer class="band"><div class="wrap"><p style="margin:0"><em>La Limpia, la chancha y la Santa María</em>, una película dirigida por Leonardo Toti González y Rogelio Ortega para Zinikarts.</p></div></footer>
+
+<script>
+(function(){
+var st={tv:null,tel:null,extra:[]};
+document.querySelectorAll('.opts').forEach(function(g){
+ g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=g.dataset.g,v=b.dataset.v;
+  if(g.dataset.multi){var i=st.extra.indexOf(v);if(i<0)st.extra.push(v);else st.extra.splice(i,1);b.setAttribute('aria-pressed',i<0);}
+  else{st[k]=v;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});}
+  draw();});});
+var URL='<b>zinikarts.xyz/tv</b>';
+var BR={samsung:'Abrí la app <b>Internet</b> de tu Samsung',lg:'Abrí el <b>Navegador web</b> de tu LG',google:'Abrí un navegador en tu tele (si no tenés, bajá <b>TV Bro</b> gratis en Google Play de la tele)',fire:'Abrí el navegador <b>Silk</b> (si no lo tenés, buscalo gratis en la tienda de Fire TV)',otra:'Buscá el <b>navegador de internet</b> en las apps de tu tele'};
+function draw(){
+ var r=document.getElementById('res');if(!st.tv||!st.tel){r.style.display='none';return;}
+ var p=[],t=st.tv,a=st.tel==='android',x=st.extra;
+ if(BR[t])p.push(BR[t]+', escribí '+URL+', entrá con el correo con que pagaste y dale play. <i>No necesitás el teléfono.</i>');
+ if(t==='samsung'&&a)p.push('Poné la película en tu teléfono, deslizá hacia abajo y tocá <b>Smart View</b>. Elegí tu tele.');
+ if(t==='samsung'&&!a)p.push('Tu Samsung (2018 o más nueva) recibe <b>AirPlay</b>: poné la película en el iPhone, abrí el Centro de control → <b>Duplicar pantalla</b> → tu tele.');
+ if(t==='lg'&&a)p.push('Poné la película en tu teléfono, deslizá hacia abajo y tocá <b>Transmitir pantalla</b> (o Smart View / Screen Cast). En la tele aceptá la conexión.');
+ if(t==='lg'&&!a)p.push('Tu LG (2018 o más nueva) recibe <b>AirPlay</b>: poné la película en el iPhone, Centro de control → <b>Duplicar pantalla</b> → tu tele.');
+ if((t==='google'||x.indexOf('chromecast')>=0)&&a)p.push('Poné la película en tu teléfono, deslizá hacia abajo y tocá <b>Transmitir pantalla</b>. Elegí tu tele o tu Chromecast.');
+ if(t==='roku')p.push(a?'Poné la película en tu teléfono, deslizá hacia abajo y tocá <b>Transmitir pantalla</b> (Smart View). Elegí tu Roku y aceptá en la tele.':'Los Roku nuevos reciben <b>AirPlay</b>: poné la película en el iPhone, Centro de control → <b>Duplicar pantalla</b> → tu Roku.');
+ if(t==='apple'&&!a)p.push('Poné la película en tu iPhone, abrí el Centro de control → <b>Duplicar pantalla</b> → tu Apple TV.');
+ if(t==='apple'&&a)p.push('Con Android no se puede mandar al Apple TV: usá una compu Mac o un cable HDMI.');
+ if(x.indexOf('chromecast')>=0&&x.indexOf('compu')>=0)p.push('En la compu abrí la película en <b>Chrome</b> → menú <b>⋮</b> → <b>Transmitir…</b> → tu Chromecast.');
+ if(t==='nosmart'||x.indexOf('hdmi')>=0)p.push('Conectá la compu (o tu teléfono con un adaptador HDMI) a la tele con el <b>cable HDMI</b>, elegí esa entrada en la tele y poné la película en pantalla completa.');
+ if(t==='nosmart'&&x.indexOf('chromecast')<0&&x.indexOf('hdmi')<0)p.push('La tele de la abuela aguanta todo, pero no internet. 😅 Lo más fácil es un cable HDMI o un Chromecast. Mientras tanto, mirala en el teléfono o la compu: tocá <b>Ver mi película</b>.');
+ if(!p.length)p.push('Mirala en tu teléfono o compu: tocá <b>Ver mi película</b>.');
+ r.innerHTML='<h3>¡Ya estuvo! Así la ves vos 🎉</h3>'+p.map(function(s,i){return '<p class="plan"><b class="n">'+(i===0?'Opción 1':'Opción '+(i+1))+'</b>'+s+'</p>'}).join('')+'<p class="plan" style="font-size:16px">Agarrá las palomitas, apagá la luz y no le contés el final a nadie. 🤫 ¿Te trabaste? Escribinos en el <a href="https://totizinikarts.com/whatsapp" target="_blank" rel="noopener"><b>canal Dejileahí</b></a>, que aquí te echamos la mano.</p><a class="btn" href="https://gumroad.com/library">▶ Ver mi película</a>';
+ r.style.display='block';}
+})();
+</script>
 </body></html>
