@@ -316,7 +316,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  let any = false;
  for (const a of document.querySelectorAll('a.buy')) {
   const u = LINKS[a.dataset.k];
-  if (u) { if (a.dataset.k === 'film') { a.href = u + '?wanted=true'; } else { a.href = u; a.target = '_blank'; a.rel = 'noopener'; } any = true; }
+  if (u) { if (a.dataset.k === 'film') { a.href = u; } else { a.href = u; a.target = '_blank'; a.rel = 'noopener'; } any = true; }
  }
 
  if (LINKS.film && open) document.getElementById('soon').innerHTML = 'Pago seguro por Gumroad. ¿Te trabaste? Escribinos en el <a href="https://totizinikarts.com/whatsapp" target="_blank" rel="noopener"><b>canal Dejileahí</b></a> o a lalimpia@zinikarts.com, que te echamos la mano.';
