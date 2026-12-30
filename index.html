@@ -188,9 +188,10 @@ nav a{text-decoration:none}
  <div class="wrap">
   <h2>Desde el 1 de enero, en tu pantalla</h2>
   <p style="font-size:20px;font-weight:800;max-width:50ch">200 lempiras solo te compran un six de Imperiales... no es nada. Con menos de eso la alquilás, y por un poquito más es tuya para siempre.</p>
-  <p style="max-width:60ch">El pago y la película van por Gumroad, una plataforma segura que acepta tarjeta y PayPal en dólares. Pagás, te llega un correo y le das play en el teléfono, la computadora o el televisor.</p>
+  <p style="max-width:60ch">El pago es por Gumroad, una plataforma segura que acepta tarjeta, PayPal y Apple Pay. Y no te sacamos de aquí: el pago se abre en esta misma página.</p>
+  <ol class="steps"><li><b>Tocá</b> Alquilar o Comprar.</li><li><b>Poné</b> tu correo y pagá.</li><li><b>Dale play</b> ahí mismo, o en tu tele con <a href="/mirala/">zinikarts.xyz/mirala</a>.</li></ol>
   <div class="plans">
-   <div class="plan hot"><h3>Alquiler</h3><div class="pr">$4.99</div><p class="lps">unos L135</p><ul><li>30 días para empezar a verla</li><li>Después de darle play, 72 horas para verla las veces que quieras</li><li>En el teléfono, la tableta o la computadora</li></ul><a class="btn buy" data-k="film" href="#ver">Alquilar ahora</a></div>
+   <div class="plan hot"><h3>Alquiler</h3><div class="pr">$4.99</div><p class="lps">unos L135</p><ul><li>30 días para empezar a verla</li><li>Después de darle play, 72 horas para verla las veces que quieras</li><li>En el teléfono, la compu o la tele</li></ul><a class="btn buy" data-k="film" href="#ver">Alquilar ahora</a></div>
    <div class="plan"><h3>Comprala para siempre</h3><div class="pr">$8.99</div><p class="lps">unos L245</p><ul><li>Queda en tu biblioteca de Gumroad</li><li>Mirala cuantas veces quieras, sin fecha límite</li><li>Ideal para verla en familia</li></ul><a class="btn buy" data-k="film" href="#ver">Comprar</a></div>
   </div>
   <p class="note" id="soon">El alquiler y la compra abren el 1 de enero de 2027. Mientras tanto, mirá los videos gratis de abajo y te avisamos por correo el día del estreno.</p>
@@ -198,6 +199,7 @@ nav a{text-decoration:none}
 </section>
 
 <style>
+.steps{font-size:19px;max-width:60ch;margin:8px 0 18px;padding-left:1.3em}.steps li{margin:.25em 0}
 .faq{background:var(--soft)}
 .faq details{border-bottom:2px solid var(--ink);padding:14px 0;max-width:820px}
 .faq summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
@@ -306,7 +308,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  for (let i = 0; i < 30; i++) { const x = i * 40 + 2, y = 4 + 10 * (1 - ((x - 600) / 600) ** 2); fl += `<path d="M${x} ${y}h36l-18 ${34 - (i % 3) * 3}z" fill="${cols[i % 5]}" stroke="#141414" stroke-width="1"/>`; }
  document.getElementById('flags').innerHTML = fl;
 
- const now = new Date(), rel = new Date(2027, 0, 1), open = now >= rel;
+ const now = new Date(), rel = new Date(2027, 0, 1), open = now >= rel || /[?&]abrir=1/.test(location.search);
  const days = Math.ceil((rel - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
  document.getElementById('cd').textContent = open ? 'Ya disponible: alquilala o comprala hoy.' : (days === 1 ? 'Falta 1 día para el estreno.' : 'Faltan ' + days + ' días para el estreno.');
  // Before Jan 1 the rent/buy buttons send people to the free videos (email sign-up); from Jan 1 they open the film.
@@ -314,9 +316,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  let any = false;
  for (const a of document.querySelectorAll('a.buy')) {
   const u = LINKS[a.dataset.k];
-  if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; any = true; }
+  if (u) { if (a.dataset.k === 'film') { a.href = u + '?wanted=true'; } else { a.href = u; a.target = '_blank'; a.rel = 'noopener'; } any = true; }
  }
- if (LINKS.film && open) document.getElementById('soon').textContent = 'Pago seguro por Gumroad. ¿Problemas? Escribí a zinikarts@gmail.com';
+ // Gumroad overlay: the checkout opens on top of this page instead of sending people away.
+ if (LINKS.film && open) { const g = document.createElement('script'); g.src = 'https://gumroad.com/js/gumroad.js'; document.body.appendChild(g); }
+ if (LINKS.film && open) document.getElementById('soon').innerHTML = 'Pago seguro por Gumroad. ¿Te trabaste? Escribinos en el <a href="https://totizinikarts.com/whatsapp" target="_blank" rel="noopener"><b>canal Dejileahí</b></a> o a lalimpia@zinikarts.com, que te echamos la mano.';
 }
 </script>
 </body>
